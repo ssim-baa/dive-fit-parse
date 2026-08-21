@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dive-fit-parse"
+version = "1.1"
+description = "Deterministic Garmin freediving .FIT parser — per-dive depth, phase and heart-rate indicators"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "ssim-baa" }]
+keywords = ["garmin", "fit", "freediving", "apnea", "fitparse"]
+dependencies = ["fitparse>=1.2", "fit-parse-core>=0.1"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+[project.urls]
+Homepage = "https://github.com/ssim-baa/dive-fit-parse"
+Source = "https://github.com/ssim-baa/dive-fit-parse"
+
+[project.scripts]
+dive-fit-parse = "dive_fit_parse:_cli"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dive_fit_parse"]
